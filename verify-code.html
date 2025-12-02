@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Código</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles/verify-code.css">
+    <link rel="stylesheet" href="src/styles/cursor.css">
+</head>
+<body>
+    <!-- Partículas de fundo -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    <div id="cursor" aria-hidden="true"></div>
+    <div id="header"></div>
+    <div class="container">
+        <div class="form-box">
+            <h1>Verificar Código</h1>
+            <p>Digite o código de 6 dígitos enviado para seu e-mail</p>
+            
+            <form id="verifyCodeForm" method="POST" action="validate-code.php">
+                <div class="input-group">
+                    <label for="codigo">Código de Verificação</label>
+                    <input type="text" id="codigo" name="codigo" maxlength="6" pattern="[0-9]{6}" required placeholder="000000">
+                </div>
+
+                <button type="submit" class="btn-primary">Verificar Código</button>
+            </form>
+
+            <div class="back-to-login">
+                <a href="forgot-password.html">Reenviar código</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/script/cursor.js"></script>
+     <div id="footer"></div>   
+       <script defer src="src/script/header.js"></script>
+  <script defer src="src/script/footer.js"></script>
+    <script>
+        async function includeHTML(id, file) {
+            const el = document.getElementById(id);
+            const response = await fetch(file);
+            const html = await response.text();
+            el.innerHTML = html;
+        }
+
+        includeHTML("header", "header.html");
+        includeHTML("footer", "footer.html"); 
+    </script>
+</body>
+</html>

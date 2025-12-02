@@ -1,0 +1,22 @@
+         /* hide system cursor */ 
+#cursor { 
+  position: fixed; 
+  left: 0; 
+  top: 0; 
+  width: 350px; 
+  height: 350px;
+  pointer-events: none;
+  border-radius: 50%; 
+  background: radial-gradient(circle, rgba(160, 32, 240, 0.126) 0%, rgba(160, 32, 240, 0.1) 80%, transparent 100%);
+  filter: blur(80px);
+  transform: translate(-50%, -50%);
+  /*box-shadow: 
+    0 0 8px rgba(0,160,255,0.45), 
+    0 0 22px rgba(0,160,255,0.20), 
+    0 0 60px rgba(0,160,255,0.08);*/
+  mix-blend-mode: screen; /* mistura com o fundo */
+  /*will-change: transform, width, height, box-shadow, opacity;*/ 
+  z-index: 0; 
+  opacity: 1; 
+}
+

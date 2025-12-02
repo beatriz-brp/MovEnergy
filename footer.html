@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovEnergy - Footer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="src/styles/footer.css">
+</head>
+<body>
+  <footer>
+    <div class="footer-container">
+      <!-- Logo e descrição -->
+      <div class="footer-section footer-brand">
+        <div class="footer-logo">
+          <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+          </div>
+          <span class="logo-text">Mov<span class="logo-highlight">Energy</span></span>
+        </div>
+        <p class="footer-description">
+          Revolucionando o treinamento esportivo com tecnologia de ponta para monitoramento de energia cinética.
+        </p>
+      </div>
+
+      <!-- Links rápidos -->
+      <div class="footer-section" data-accordion="links">
+        <button class="footer-accordion-toggle" type="button">
+          <span>Links Rápidos</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <h3 class="footer-title">Links Rápidos</h3>
+        
+        <!-- Lista tradicional (Desktop) -->
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="equipamentos.html"><i class="fa-solid fa-dumbbell"></i> Equipamentos</a></li>
+          <li><a href="login.php"><i class="fa-solid fa-envelope"></i> Login</a></li>
+          <li><a href="sobrenos.html"><i class="fa-solid fa-circle-info"></i> Sobre Nós</a></li>
+        </ul>
+        
+        <!-- Grid de ícones (Mobile) -->
+        <div class="footer-content">
+          <div class="footer-icon-grid">
+            <a href="index.html">
+              <i class="fa-solid fa-house"></i>
+              <span>Home</span>
+            </a>
+            <a href="equipamentos.html">
+              <i class="fa-solid fa-dumbbell"></i>
+              <span>Equipamentos</span>
+            </a>
+            <a href="login.php">
+              <i class="fa-solid fa-envelope"></i>
+              <span>Login</span>
+            </a>
+            <a href="sobrenos.html">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Sobre Nós</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recursos -->
+      <div class="footer-section" data-accordion="recursos">
+        <button class="footer-accordion-toggle" type="button">
+          <span>Recursos</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <h3 class="footer-title">Recursos</h3>
+        
+        <!-- Lista tradicional (Desktop) -->
+        <ul class="footer-links">
+          <li><a href="dashboard.html"><i class="fa-solid fa-chart-line"></i> Ranking</a></li>
+          <li><a href="camera.html"><i class="fa-solid fa-book"></i> Treinos</a></li>
+          <li><a href="suporte.html"><i class="fa-solid fa-headset"></i> Suporte</a></li>
+          <li><a href="faq.html"><i class="fa-solid fa-question-circle"></i> FAQ</a></li>
+        </ul>
+        
+        <!-- Grid de ícones (Mobile) -->
+        <div class="footer-content">
+          <div class="footer-icon-grid">
+            <a href="dashboard.html">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>Ranking</span>
+            </a>
+            <a href="camera.html">
+              <i class="fa-solid fa-book"></i>
+              <span>Treinos</span>
+            </a>
+            <a href="suporte.html">
+              <i class="fa-solid fa-headset"></i>
+              <span>Suporte</span>
+            </a>
+            <a href="faq.html">
+              <i class="fa-solid fa-question-circle"></i>
+              <span>FAQ</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Redes sociais e newsletter -->
+      <div class="footer-section" data-accordion="social">
+        <button class="footer-accordion-toggle" type="button">
+          <span>Conecte-se</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <h3 class="footer-title">Conecte-se</h3>
+        
+        <div class="footer-content">
+          <div class="social-media-buttons">
+            <a href="#" aria-label="WhatsApp" class="social-btn">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="#" aria-label="Instagram" class="social-btn">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#" aria-label="Facebook" class="social-btn">
+              <i class="fa-brands fa-facebook"></i>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="social-btn">
+              <i class="fa-brands fa-linkedin"></i>
+            </a>
+          </div>
+          
+          <!-- Newsletter -->
+          <div class="newsletter">
+            <p class="newsletter-text">Receba novidades</p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input 
+                type="email" 
+                placeholder="seu@email.com" 
+                class="newsletter-input"
+                required
+              />
+              <button type="submit" class="newsletter-btn" aria-label="Inscrever">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra inferior -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">
+          <i class="fa-regular fa-copyright"></i> 2025 MovEnergy. Todos os direitos reservados.
+        </p>
+        <div class="footer-bottom-links">
+          <a href="">Privacidade</a>
+          <span class="separator">•</span>
+          <a href="">Termos de Uso</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Linha decorativa animada -->
+    <div class="footer-line"></div>
+  </footer>
+
+  <script src="src/script/footer.js"></script>
+</body>
+</html>

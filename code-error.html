@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Código Inválido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles/code-error.css">
+    <link rel="stylesheet" href="src/styles/cursor.css">
+</head>
+<body>
+    <!-- Partículas de fundo -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div id="header"></div>
+    <div class="container">
+        <div class="form-box error-box">
+            <div class="error-icon">✕</div>
+            <h1>Código Inválido ou Expirado</h1>
+            <p>O código digitado está incorreto ou já expirou.</p>
+            <p>Por favor, solicite um novo código.</p>
+            
+            <div class="button-group">
+                <a href="verify-code.html" class="btn-secondary">Tentar Novamente</a>
+                <a href="forgot-password.html" class="btn-primary">Solicitar Novo Código</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/script/cursor.js"></script>
+        <div id="footer"></div>
+    <script>
+        async function includeHTML(id, file) {
+            const el = document.getElementById(id);
+            const response = await fetch(file);
+            const html = await response.text();
+            el.innerHTML = html;
+        }
+
+        includeHTML("header", "header.html");
+        includeHTML("footer", "footer.html"); 
+    </script>
+</body>
+</html>

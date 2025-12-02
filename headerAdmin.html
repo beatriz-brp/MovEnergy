@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovEnergy - Header</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="src/styles/header.css">
+</head>
+<body>
+  <header role="banner">
+    <div class="header-container">
+      <!-- Logo -->
+      <div class="logoMov" onclick="location.href='dashboard_admin.php'" role="button" tabindex="0" aria-label="MovEnergy - Ir para página inicial">
+        <div class="logo" aria-hidden="true">
+          <i class="fa-solid fa-bolt logo-icon"></i>
+        </div>
+        <span class="logo-text">Mov<span class="logo-highlight">Energy</span></span>
+      </div>
+      
+      <!-- Navigation -->
+      <nav class="nav" id="nav-menu" role="navigation" aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="dashboard_admin.php" class="nav-link">
+            <i class="fas fa-home nav-icon"></i>
+            <span>Página inicial</span>
+          </a></li>
+          <li><a href="clientes.php" class="nav-link">
+           <i class="fas fa-users nav-icon"></i>
+            <span>Clientes</span>
+          </a></li>
+          <li><a href="equipamentos.php" class="nav-link">
+            <i class="fas fa-dumbbell nav-icon"></i>
+            <span>Equipamentos</span>
+          </a></li>
+          <li><a href="marcas.php" class="nav-link">
+            <i class="fas fa-tag nav-icon"></i>
+            <span>Marcas</span>
+          </a></li>
+          <li><a href="planos.php" class="nav-link">
+            <i class="fas fa-tag nav-icon"></i>
+            <span>Planos</span>
+          </a></li>
+           <li><a href="funcionarios.php" class="nav-link">
+            <i class="fas fa-tag nav-icon"></i>
+            <span>Funcionários</span>
+          </a></li>
+  
+        
+       <a href="logout.php" class="btn-login">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Sair</span>
+        </a>
+
+      
+      <!-- Hamburger Menu -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <script>
+    // ================================
+    // MENU MOBILE TOGGLE
+    // ================================
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    const body = document.body;
+
+    hamburger.addEventListener('click', () => {
+      const isActive = hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+      body.classList.toggle('menu-open');
+      hamburger.setAttribute('aria-expanded', isActive);
+    });
+
+    // ================================
+    // FECHAR MENU AO CLICAR EM LINK
+    // ================================
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        body.classList.remove('menu-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ================================
+    // FECHAR MENU AO CLICAR FORA
+    // ================================
+    document.addEventListener('click', (e) => {
+      const isClickInsideNav = navMenu.contains(e.target);
+      const isClickOnHamburger = hamburger.contains(e.target);
+      
+      if (!isClickInsideNav && !isClickOnHamburger && navMenu.classList.contains('active')) {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        body.classList.remove('menu-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // ================================
+    // FECHAR MENU COM TECLA ESC
+    // ================================
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        body.classList.remove('menu-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // ================================
+    // SCROLL EFFECT NO HEADER
+    // ================================
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+
+    function handleScroll() {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+      
+      lastScroll = currentScroll;
+    }
+
+    // Debounce para melhor performance
+    let scrollTimeout;
+    window.addEventListener('scroll', () => {
+      if (scrollTimeout) {
+        window.cancelAnimationFrame(scrollTimeout);
+      }
+      scrollTimeout = window.requestAnimationFrame(handleScroll);
+    }, { passive: true });
+
+    // ================================
+    // MARCAR LINK ATIVO
+    // ================================
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    navLinks.forEach(link => {
+      const linkHref = link.getAttribute('href');
+      if (linkHref === currentPage) {
+        link.classList.add('active');
+      }
+    });
+
+    // ================================
+    // NAVEGAÇÃO POR TECLADO NO LOGO
+    // ================================
+    const logo = document.querySelector('.logoMov');
+    logo.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        location.href = 'index.html';
+      }
+    });
+    
+  </script> <script defer src="src/script/header.js"></script>
+</body>
+</html>

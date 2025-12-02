@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - MovEnergy</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="src/styles/faq.css">
+  <link rel="stylesheet" href="src/styles/header.css">
+  <link rel="stylesheet" href="src/styles/footer.css">
+
+  <!-- Scripts -->
+  <script defer src="src/script/faq.js"></script>
+
+  <!-- Favicon -->
+  <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
+</head>
+<body>
+  <div id="cursor" aria-hidden="true"></div>
+  <link rel="stylesheet" href="src/styles/cursor.css">
+  <script src="src/script/cursor.js"></script>
+  
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Partículas de fundo -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-badge">
+        <i class="fas fa-question-circle"></i>
+        <span>Perguntas Frequentes</span>
+      </div>
+      <h1 class="hero-title">
+        Central de <span class="gradient-text">Dúvidas</span>
+      </h1>
+      <p class="hero-description">
+        Encontre respostas rápidas para as perguntas mais comuns sobre o MovEnergy. 
+        Estamos aqui para ajudar você a aproveitar ao máximo nossa plataforma.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEARCH SECTION -->
+  <section class="search-section">
+    <div class="search-container">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Busque sua dúvida aqui...">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ CATEGORIES -->
+  <section class="categories-section">
+    <div class="categories-container">
+      <div class="category-card active" data-category="all">
+        <i class="fas fa-th-large"></i>
+        <span>Todas</span>
+      </div>
+      <div class="category-card" data-category="account">
+        <i class="fas fa-user"></i>
+        <span>Conta</span>
+      </div>
+      <div class="category-card" data-category="device">
+        <i class="fas fa-mobile-alt"></i>
+        <span>Sistema</span>
+      </div>
+      <div class="category-card" data-category="rewards">
+        <i class="fas fa-gift"></i>
+        <span>Recompensas</span>
+      </div>
+      <div class="category-card" data-category="technical">
+        <i class="fas fa-cog"></i>
+        <span>Técnico</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section class="faq-section">
+    <div class="faq-container">
+      
+      <!-- Conta -->
+      <div class="faq-item" data-category="account">
+        <div class="faq-question">
+          <h3>Como criar uma conta no MovEnergy?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Para criar sua conta, clique no botão "Login" no topo da página. Preencha seus dados pessoais, crie uma senha segura e confirme seu email. Após a verificação, você já pode começar a usar o MovEnergy!</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="account">
+        <div class="faq-question">
+          <h3>Esqueci minha senha. Como recupero?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Na tela de login, clique em "Esqueci minha senha". Digite seu email cadastrado e você receberá um código de verificação no seu email, basta digitar o código no site e redefinir sua senha. O link expira em 30 minutos.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="account">
+        <div class="faq-question">
+          <h3>Como altero meus dados cadastrais?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Para alterar seus dados cadastrais basta procurar um funcioario MovEnergy.</p>
+        </div>
+      </div>
+
+      <!-- Dispositivo -->
+      <div class="faq-item" data-category="device">
+        <div class="faq-question">
+          <h3>Como funciona o sistema MovEnergy?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>O sistema MovEnergy monitora a energia cinética gerada durante seus exercícios. Ele se conecta atraves do QR Code disponivel no equipamentona hora do treino.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="device">
+        <div class="faq-question">
+          <h3>Quais equipamentos são compatíveis?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>O MovEnergy é compatível com esteiras, bicicletas ergométricas, elípticos e outros equipamentos de academia que possuem movimento rotacional. Consulte a lista completa de equipamentos compatíveis em nossa página de equipamentos</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="device">
+        <div class="faq-question">
+          <h3>Como instalo o sistema no meu celular?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>O sistema funciona no seu dispositivo assim que o QR Code de treino é lido, aberto no seu navegador web.</p>
+        </div>
+      </div>
+
+      <!-- Recompensas -->
+      <div class="faq-item" data-category="rewards">
+        <div class="faq-question">
+          <h3>Como funcionam as recompensas?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>A cada treino, você acumula ponto de energia baseados na quantidade de energia gerada. Esses pontos sao convertidos em descontos na sua mensalidade!</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="rewards">
+        <div class="faq-question">
+          <h3>Meus pontos expiram?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Nao expiram, ele sempre sao contabilizados na sua mensalidade!</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="rewards">
+        <div class="faq-question">
+          <h3>Como resgato minhas recompensas?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Seus pontos de energia sempre serao contabilizados na sua mensalidade gerando desacontos de acordo com seu plano!</p>
+        </div>
+      </div>
+
+      <!-- Técnico -->
+      <div class="faq-item" data-category="technical">
+        <div class="faq-question">
+          <h3>O QR code nao abre. O que fazer?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Verifique se o WIFI está ativado, se o dispositivo está ligado e com bateria. Tente desligar e ligar o WIFI, reiniciar o aplicativo ou o dispositivo. Se o problema persistir, entre em contato com nosso suporte.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" data-category="technical">
+        <div class="faq-question">
+          <h3>Meus treinos não estão sendo registrados. Por quê?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Certifique-se de que o dispositivo está conectado antes de iniciar o treino.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="cta-container">
+      <div class="cta-content">
+        <h2>Ainda tem dúvidas?</h2>
+        <p>Nossa equipe de suporte está pronta para ajudar você</p>
+        <a href="suporte.html" class="btn-cta">
+          <i class="fas fa-headset"></i>
+          <span>Falar com Suporte</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer"></div>
+  <script defer src="src/script/header.js"></script>
+  <script defer src="src/script/footer.js"></script>
+  <script>
+    async function includeHTML(id, file) {
+      const el = document.getElementById(id);
+      const response = await fetch(file);
+      const html = await response.text();
+      el.innerHTML = html;
+    }
+
+    includeHTML("header", "header.html");
+    includeHTML("footer", "footer.html");
+  </script>
+</body>
+</html>

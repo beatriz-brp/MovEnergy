@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovEnergy - Transformando Movimento em Energia</title>
+    <link rel="stylesheet" href="src/styles/style.css">
+    <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
+    <link rel="stylesheet" href="src/styles/header.css">
+    <link rel="stylesheet" href="src/styles/footer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="cursor" aria-hidden="true"></div>
+    <link rel="stylesheet" href="src/styles/cursor.css">
+    <script src="src/script/cursor.js"></script>
+    
+    <!-- Header -->
+    <div id="header"></div>
+
+    <!-- Partículas de fundo -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <main id="content">
+
+        <!-- HERO SECTION -->
+        <section id="home">
+            <div class="home-container">
+                <div id="cta">
+                    <div class="hero-badge">
+                        <i class="fas fa-bolt"></i>
+                        <span>Energia Sustentável</span>
+                    </div>
+                    <h1>TRANSFORMANDO SEU <span class="gradient-text">MOVIMENTO</span> EM ENERGIA</h1>
+                    <p>Monitore a energia gerada pelos seus treinos e transforme esforço em impacto sustentável.</p>
+                    <div id="cta_buttons">
+                        <a href="sobrenos.html" class="btn-full">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Saiba Mais</span>
+                        </a>
+                        <a href="login.php" class="btn-outline">
+                            <i class="fas fa-rocket"></i>
+                            <span>Comece Agora</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="banner">
+                    <div class="banner-glow"></div>
+                    <img src="src/img/energia-bike2.png" alt="Pessoa pedalando">
+                </div>
+            </div>
+        </section>
+
+        <!-- INFO SECTION -->
+        <section id="info">
+            <div class="info-container">
+                <div id="card">
+                    <div class="card-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h2>Academias Sustentáveis: Sistema de Monitoramento da Energia Gerada por Treinos</h2>
+                    <p>O MovEnergy monitora a conversão da energia gerada nos treinos em academias adaptadas,
+                        permitindo que clientes registrem e acompanhem seu desempenho, transformando esforço físico
+                        em eletricidade.</p>
+                    <p>A proposta, alinhada ao <strong>ODS 7 (Energia Limpa e Acessível)</strong>, une saúde,
+                        sustentabilidade e economia ao transformar energia cinética em eletricidade,
+                        oferecendo ainda descontos na mensalidade conforme o desempenho de cada usuário.</p>
+                    
+                    <div class="info-stats">
+                        <div class="info-stat-item">
+                            <i class="fas fa-bullseye"></i>
+                            <span>ODS 7</span>
+                        </div>
+                        <div class="info-stat-item">
+                            <i class="fas fa-heartbeat"></i>
+                            <span>Saúde</span>
+                        </div>
+                        <div class="info-stat-item">
+                            <i class="fas fa-leaf"></i>
+                            <span>Sustentável</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="vid">
+                    <div class="video-wrapper">
+                        <video autoplay muted loop playsinline controls>
+                            <source src="src/img/MovEnergy_video.mp4" type="video/mp4">
+                            Seu navegador não suporta vídeo HTML5.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 1: PODER DO MOVIMENTO -->
+        <section id="power-movement">
+            <div class="section-header">
+                <h2><i class="fas fa-bicycle"></i> Veja o Poder do Movimento!</h2>
+                <p>Dados reais baseados em treinos monitorados</p>
+            </div>
+           
+            <div class="energy-comparisons">
+                <div class="comparison-card">
+                    <div class="comparison-icon">🚴</div>
+                    <div class="comparison-activity">Bicicleta - 30 min moderado</div>
+                    <div class="comparison-equals">⚡</div>
+                    <div class="comparison-result">
+                        Gera <strong>35,8 Wh</strong> = Carrega <strong>2,39 celulares</strong> ou mantém <strong>lâmpada LED 10W acesa por 3h35min</strong>
+                    </div>
+                    <div class="card-glow"></div>
+                </div>
+
+                <div class="comparison-card">
+                    <div class="comparison-icon">🚴‍♂️</div>
+                    <div class="comparison-activity">Bicicleta - 60 min intenso</div>
+                    <div class="comparison-equals">💡</div>
+                    <div class="comparison-result">
+                        Gera <strong>73,3 Wh</strong> = Carrega <strong>4,89 celulares</strong> ou mantém <strong>lâmpada LED acesa por 7h20min</strong>
+                    </div>
+                    <div class="card-glow"></div>
+                </div>
+
+                <div class="comparison-card">
+                    <div class="comparison-icon">🏃</div>
+                    <div class="comparison-activity">Elíptico - 45 min intenso</div>
+                    <div class="comparison-equals">🔋</div>
+                    <div class="comparison-result">
+                        Gera <strong>57,5 Wh</strong> = Carrega <strong>3,83 celulares</strong> ou mantém <strong>lâmpada LED acesa por 5h45min</strong>
+                    </div>
+                    <div class="card-glow"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: MOTIVAÇÃO -->
+        <section id="motivation-section">
+            <div class="section-header">
+                <h2><i class="fas fa-heart"></i> Sua Energia Move o Mundo</h2>
+            </div>
+
+            <div class="motivation-card">
+                <div class="motivation-icon">⚡</div>
+                <p class="motivation-quote">
+                    "60 min intenso na bike = <span>73,3 Wh</span> de energia limpa. Isso carrega <span>5 celulares</span> ou mantém uma LED acesa por <span>7 horas</span>. Seu esforço tem impacto real!"
+                </p>
+
+                <div class="motivation-stats">
+                    <div class="mini-stat">
+                        <div class="mini-stat-icon">🏋️</div>
+                        <div class="mini-stat-text">Cada treino conta para um futuro mais limpo</div>
+                    </div>
+
+                    <div class="mini-stat">
+                        <div class="mini-stat-icon">🌍</div>
+                        <div class="mini-stat-text">Transforme movimento em impacto sustentável</div>
+                    </div>
+
+                    <div class="mini-stat">
+                        <div class="mini-stat-icon">⚡</div>
+                        <div class="mini-stat-text">Seu esforço gera energia de verdade</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: SAIBA MAIS -->
+        <section id="learn-more-section">
+            <div class="section-header">
+                <h2><i class="fas fa-lightbulb"></i> Quer Saber Mais?</h2>
+                <p>Conheça nossa história, missão e acesse artigos sobre sustentabilidade</p>
+            </div>
+
+            <div class="learn-more-card">
+                <div class="learn-more-icon">🌱</div>
+                <h3>Descubra o MovEnergy</h3>
+                <p>Conheça nossa missão, visão, valores e acesse artigos sobre sustentabilidade e energia limpa.</p>
+                <a href="sobrenos.html" class="btn-learn-more">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>Visitar Sobre Nós</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <div id="footer"></div>
+
+    <script defer src="src/script/header.js"></script>
+    <script defer src="src/script/footer.js"></script>
+    <script defer src="src/script/landing-sections.js"></script>
+    <script>
+        async function includeHTML(id, file) {
+            const el = document.getElementById(id);
+            const response = await fetch(file);
+            const html = await response.text();
+            el.innerHTML = html;
+        }
+
+        includeHTML("header", "header.html");
+        includeHTML("footer", "footer.html"); 
+    </script>
+</body>
+
+</html>

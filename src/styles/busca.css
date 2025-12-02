@@ -1,0 +1,354 @@
+/* ========================================
+   BUSCA.CSS - ESTILO PARA PÁGINAS DE BUSCA
+   MovEnergy - Identidade Visual
+   NÃO INTERFERE NO HEADER.CSS
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* ========================================
+   SOBRESCREVE NAVBAR APENAS NAS PÁGINAS DE BUSCA
+   (SEM INTERFERIR NO HEADER.CSS)
+   ======================================== */
+body.busca-page .navbar {
+    background: rgba(15, 15, 35, 0.95) !important;
+    border: none !important;
+    border-bottom: 2px solid rgba(138, 43, 226, 0.3) !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 4px 20px rgba(138, 43, 226, 0.2) !important;
+}
+
+body.busca-page .navbar-brand {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    color: #fff !important;
+    letter-spacing: 1px !important;
+}
+
+body.busca-page .navbar-brand span {
+    color: #a855f7 !important;
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.6) !important;
+}
+
+body.busca-page .navbar .btn-info {
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3) !important;
+}
+
+body.busca-page .navbar .btn-info:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 25px rgba(168, 85, 247, 0.5) !important;
+}
+
+/* ========================================
+   MAIN - ÁREA DE BUSCA
+   ======================================== */
+main.busca-container {
+    max-width: 1200px;
+    margin: 150px auto 50px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.busca-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+    background: linear-gradient(135deg, #fff 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========================================
+   FORMULÁRIO DE BUSCA
+   ======================================== */
+.js-search-form {
+    background: rgba(26, 26, 46, 0.8);
+    border: 2px solid rgba(168, 85, 247, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    margin: 0 auto;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.js-query {
+    width: 100%;
+    padding: 18px 25px;
+    font-size: 16px;
+    border: 2px solid rgba(168, 85, 247, 0.3);
+    border-radius: 12px;
+    background: rgba(15, 15, 35, 0.9);
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.js-query::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.js-query:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+    background: rgba(15, 15, 35, 1);
+}
+
+.botao {
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+}
+
+.botao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(168, 85, 247, 0.6);
+}
+
+.botao:active {
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   RESULTADOS DA BUSCA (EDIÇÃO)
+   ======================================== */
+.contact_form {
+    background: rgba(26, 26, 46, 0.9);
+    border: 2px solid rgba(168, 85, 247, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 900px;
+    margin: 50px auto;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.contact_form h3 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 30px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.position {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.input-box {
+    text-align: left;
+}
+
+.input-box label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a855f7;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-box input,
+.input-box select {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 15px;
+    border: 2px solid rgba(168, 85, 247, 0.3);
+    border-radius: 10px;
+    background: rgba(15, 15, 35, 0.9);
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+    border-color: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+    background: rgba(15, 15, 35, 1);
+}
+
+/* Botões de Ação */
+.contact_form form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact_form .botao {
+    margin-top: 10px;
+    padding: 14px;
+}
+
+.contact_form .botao[style*="background: red"],
+.contact_form form[action*="excluir"] .botao {
+    background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%) !important;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4) !important;
+}
+
+.contact_form .botao[style*="background: red"]:hover,
+.contact_form form[action*="excluir"] .botao:hover {
+    box-shadow: 0 8px 30px rgba(239, 68, 68, 0.6) !important;
+}
+
+/* ========================================
+   MENSAGEM "NENHUM RESULTADO"
+   ======================================== */
+p[style*="text-align:center"][style*="margin-top:100px"] {
+    background: rgba(26, 26, 46, 0.9) !important;
+    border: 2px solid rgba(168, 85, 247, 0.3) !important;
+    border-radius: 15px !important;
+    padding: 40px !important;
+    font-size: 20px !important;
+    color: #a855f7 !important;
+    max-width: 600px !important;
+    margin: 100px auto !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ========================================
+   FOOTER (APENAS PARA PÁGINAS DE BUSCA)
+   ======================================== */
+body.busca-page footer {
+    background: rgba(15, 15, 35, 0.95);
+    border-top: 2px solid rgba(168, 85, 247, 0.3);
+    padding: 40px 20px 20px;
+    margin-top: 100px;
+}
+
+body.busca-page .footer-above {
+    margin-bottom: 30px;
+}
+
+body.busca-page .footer-col h3 {
+    color: #a855f7;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+body.busca-page .footer-col p,
+body.busca-page .footer-col a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.8;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+body.busca-page .footer-col a:hover {
+    color: #a855f7;
+}
+
+body.busca-page .btn-social {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border: 2px solid rgba(168, 85, 247, 0.5);
+    border-radius: 50%;
+    color: #a855f7;
+    margin: 0 5px;
+    transition: all 0.3s ease;
+}
+
+body.busca-page .btn-social:hover {
+    background: #a855f7;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4);
+}
+
+body.busca-page .footer-below {
+    padding-top: 20px;
+    border-top: 1px solid rgba(168, 85, 247, 0.2);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+@media (max-width: 768px) {
+    .busca-title {
+        font-size: 32px;
+    }
+    
+    .js-search-form {
+        padding: 30px 20px;
+    }
+    
+    .contact_form {
+        padding: 30px 20px;
+    }
+    
+    .position {
+        grid-template-columns: 1fr;
+    }
+    
+    main.busca-container {
+        margin-top: 100px;
+    }
+}
+
+/* ========================================
+   ANIMAÇÕES
+   ======================================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main.busca-container,
+.contact_form {
+    animation: fadeIn 0.6s ease-out;
+}

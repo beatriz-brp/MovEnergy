@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MovEnergy - Câmera QR Code</title>
+  <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <link rel="stylesheet" href="src/styles/camera.css" />
+  <link rel="stylesheet" href="src/styles/header.css">
+</head>
+
+<body>
+  <div id="header"></div>
+    <div id="cursor" aria-hidden="true"></div>
+    <link rel="stylesheet" href="src/styles/cursor.css">
+    <script src="src/script/cursor.js"></script>
+  <main>
+    <div class="scanner-container">
+      <h1>QR Scanner</h1>
+      <p class="subtitle">Aponte a câmera para o código QR</p>
+      
+      <button id="start-camera" class="btn">
+        Iniciar Scanner
+      </button>
+
+      <div id="reader"></div>
+
+      <div id="result" class="waiting">
+        Aguardando leitura do QR Code...
+      </div>
+    </div>
+  </main>
+   
+<div id="footer"></div>
+    <script src="src/script/camera.js"></script>
+
+    
+    <script defer src="src/script/header.js"></script>
+    <script defer src="src/script/footer.js"></script>
+    <script>
+        async function includeHTML(id, file) {
+            const el = document.getElementById(id);
+            const response = await fetch(file);
+            el.innerHTML = await response.text();
+        }
+        includeHTML("header", "headerUsuario.html");
+        includeHTML("footer", "footer.html");
+    </script>
+</body>
+</html>
