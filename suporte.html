@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="src/styles/suporte.css">
   <link rel="stylesheet" href="src/styles/header.css">
   <link rel="stylesheet" href="src/styles/footer.css">
+  <link rel="stylesheet" href="src/styles/style.css">
 
   <!-- Scripts -->
   <script defer src="src/script/suporte.js"></script>
@@ -40,6 +41,14 @@
     <div class="particle"></div>
   </div>
 
+  <!-- alteração tema escuro/claro -->
+    <div class="theme-toggle-wrapper">
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Alternar tema">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <div class="theme-toggle-tooltip" id="themeTooltip">Tema Escuro</div>
+    </div>
+
   <!-- HERO SECTION -->
   <section class="hero-section">
     <div class="hero-container">
@@ -66,23 +75,6 @@
       </div>
 
       <div class="channels-grid">
-        
-        <div class="channel-card">
-          <div class="channel-icon">
-            <i class="fas fa-comments"></i>
-          </div>
-          <h3>Chat ao Vivo</h3>
-          <p>Atendimento em tempo real para suas dúvidas urgentes.</p>
-          <div class="channel-info">
-            <span><i class="fas fa-clock"></i> Segunda a Sexta: 8h - 20h</span>
-            <span><i class="fas fa-clock"></i> Sábados: 9h - 14h</span>
-          </div>
-          <button class="btn-channel" onclick="openChat()">
-            <i class="fas fa-comment-dots"></i>
-            Iniciar Chat
-          </button>
-          <div class="card-glow"></div>
-        </div>
 
         <div class="channel-card">
           <div class="channel-icon">
@@ -316,5 +308,7 @@
       alert('Chat ao vivo será aberto em breve! Implementação em andamento.');
     }
   </script>
+  <script src="php/theme-toggle.html"></script>
+  <script defer src="src/script/theme-toggle.js"></script>
 </body>
 </html>

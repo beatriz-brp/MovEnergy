@@ -10,6 +10,7 @@ $mail_cli = $_GET['mail_cli'] ?? ''; // Pegar o email da URL
     <link rel="stylesheet" href="src/styles/header.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/styles/forgot-password.css">
+    <link rel="stylesheet" href="src/styles/style.css">
 </head>
 <body>
     <div id="cursor" aria-hidden="true"></div>
@@ -48,5 +49,7 @@ $mail_cli = $_GET['mail_cli'] ?? ''; // Pegar o email da URL
         includeHTML("header", "header.html");
         includeHTML("footer", "footer.html"); 
     </script>
+    <?php include 'theme-toggle.html'; ?>
+    <script defer src="src/script/theme-toggle.js"></script>
 </body>
 </html>

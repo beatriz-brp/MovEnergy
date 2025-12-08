@@ -197,7 +197,9 @@ function validarCPF_formcliente($cpf) {
     <link rel="stylesheet" href="src/styles/cadastro.css">
     <link rel="stylesheet" href="src/styles/header.css">
     <link rel="stylesheet" href="src/styles/footer.css">
+    <link rel="stylesheet" href="src/styles/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
 </head>
 <body>
     <div id="header"></div>
@@ -302,6 +304,7 @@ function validarCPF_formcliente($cpf) {
     <div id="footer"></div>
 
     <script defer src="src/script/header.js"></script>
+    <script defer src="src/script/footer.js"></script>
     <script>
         async function includeHTML(id, file) {
             const el = document.getElementById(id);
@@ -321,5 +324,7 @@ function validarCPF_formcliente($cpf) {
         includeHTML("header", "headerUsuario.html");
         includeHTML("footer", "footer.html"); 
     </script>
+    <?php include 'theme-toggle.html'; ?>
+    <script defer src="src/script/theme-toggle.js"></script>
 </body>
 </html>

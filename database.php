@@ -1,5 +1,4 @@
 <?php
-
 // ===== CONFIGURAR COM OS DADOS DO SEU BANCO =====
 $host = "localhost";
 $dbname = "movenergy";

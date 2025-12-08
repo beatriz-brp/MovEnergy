@@ -19,7 +19,7 @@ $mail->Host = "smtp.gmail.com";  // ou smtp.seudominio.com
 $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
 $mail->Port = 587;
 $mail->Username = "movenergy6@gmail.com";  // Seu email
-$mail->Password = "sjtr egpz snqn mxjy";         // Senha de app do Gmail
+$mail->Password = "sjtr egpz snqn mxjy";  // Senha de app do Gmail
 
 // Configurar para enviar HTML
 $mail->isHtml(true);

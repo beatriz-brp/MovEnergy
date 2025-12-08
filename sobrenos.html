@@ -9,25 +9,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="src/styles/sobrenos.css">
+  <!-- CSS - ORDEM CORRETA -->
+  <link rel="stylesheet" href="src/styles/style.css">
   <link rel="stylesheet" href="src/styles/header.css">
   <link rel="stylesheet" href="src/styles/footer.css">
-
-
-  <!-- Scripts -->
-  <script defer src="src/script/sobrenos.js"></script>
+  <link rel="stylesheet" href="src/styles/cursor.css">
+  <link rel="stylesheet" href="src/styles/sobrenos.css">
 
   <!-- Favicon -->
   <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
 </head>
+
 <body>
+  <!-- Cursor customizado -->
   <div id="cursor" aria-hidden="true"></div>
-    <link rel="stylesheet" href="src/styles/cursor.css">
-    <script src="src/script/cursor.js"></script>
-    
-    <!-- Header -->
-    <div id="header"></div>
+  <script src="src/script/cursor.js"></script>
+  
+  <!-- Header -->
+  <div id="header"></div>
+
   <!-- Partículas de fundo -->
   <div class="particles">
     <div class="particle"></div>
@@ -40,7 +40,13 @@
     <div class="particle"></div>
   </div>
 
-
+  <!-- Toggle tema escuro/claro -->
+  <div class="theme-toggle-wrapper">
+    <button class="theme-toggle-btn" id="themeToggle" aria-label="Alternar tema">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+    <div class="theme-toggle-tooltip" id="themeTooltip">Tema Escuro</div>
+  </div>
 
   <!-- HERO SECTION -->
   <section class="hero-section">
@@ -233,7 +239,7 @@
       <div class="cta-content">
         <h2>Pronto para fazer a diferença?</h2>
         <p>Junte-se a nós na missão de transformar exercícios em energia sustentável</p>
-        <a href="#contato" class="btn-cta">
+        <a href="contato.html" class="btn-cta">
           <i class="fas fa-envelope"></i>
           <span>Entre em contato</span>
         </a>
@@ -241,23 +247,30 @@
     </div>
   </section>
 
-      <!-- Footer -->
-    <div id="footer"></div>
-      <script defer src="src/script/header.js"></script>
+  <!-- Footer -->
+  <div id="footer"></div>
+
+  <!-- Scripts - TODOS NO FINAL -->
+  <script defer src="src/script/header.js"></script>
   <script defer src="src/script/footer.js"></script>
-    <script>
-        async function includeHTML(id, file) {
-            const el = document.getElementById(id);
-            const response = await fetch(file);
-            const html = await response.text();
-            el.innerHTML = html;
-        }
-
-        includeHTML("header", "header.html");
-        includeHTML("footer", "footer.html"); 
-    </script>
+  <script defer src="src/script/sobrenos.js"></script>
+  <script defer src="src/script/theme-toggle.js"></script>
+  
+  <!-- Script de inclusão HTML -->
   <script>
+    async function includeHTML(id, file) {
+      const el = document.getElementById(id);
+      const response = await fetch(file);
+      const html = await response.text();
+      el.innerHTML = html;
+    }
 
+    includeHTML("header", "header.html");
+    includeHTML("footer", "footer.html"); 
+  </script>
+
+  <!-- Script do Carousel -->
+  <script>
     // Carousel
     const track = document.getElementById('carouselTrack');
     const prevBtn = document.getElementById('prevBtn');
@@ -304,5 +317,6 @@
       updateCarousel();
     }, 5000);
   </script>
+
 </body>
 </html>

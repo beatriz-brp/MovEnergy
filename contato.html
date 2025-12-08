@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="src/styles/contato.css">
   <link rel="stylesheet" href="src/styles/header.css">
   <link rel="stylesheet" href="src/styles/footer.css">
+  <link rel="stylesheet" href="src/styles/style.css">
 
   <!-- Scripts -->
   <script defer src="src/script/contato.js"></script>
@@ -39,6 +40,14 @@
     <div class="particle"></div>
     <div class="particle"></div>
   </div>
+
+  <!-- alteração tema escuro/claro -->
+    <div class="theme-toggle-wrapper">
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Alternar tema">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <div class="theme-toggle-tooltip" id="themeTooltip">Tema Escuro</div>
+    </div>
 
   <!-- HERO SECTION -->
   <section class="hero-section">
@@ -256,20 +265,25 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <div id="footer"></div>
-  <script defer src="src/script/header.js"></script>
-  <script defer src="src/script/footer.js"></script>
-  <script>
-    async function includeHTML(id, file) {
-      const el = document.getElementById(id);
-      const response = await fetch(file);
-      const html = await response.text();
-      el.innerHTML = html;
-    }
+      <!-- Footer -->
+    <div id="footer"></div>
 
-    includeHTML("header", "header.html");
-    includeHTML("footer", "footer.html");
-  </script>
+    <script defer src="src/script/header.js"></script>
+    <script defer src="src/script/footer.js"></script>
+    <script defer src="src/script/landing-sections.js"></script>
+
+    <script>
+        async function includeHTML(id, file) {
+            const el = document.getElementById(id);
+            const response = await fetch(file);
+            const html = await response.text();
+            el.innerHTML = html;
+        }
+
+        includeHTML("header", "header.html");
+        includeHTML("footer", "footer.html");
+    </script>
+    <script src="php/theme-toggle.html"></script>
+    <script defer src="src/script/theme-toggle.js"></script>
 </body>
 </html>

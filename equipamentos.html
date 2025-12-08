@@ -9,10 +9,10 @@
   <link rel="stylesheet" href="src/styles/equipamentos.css">
   <link rel="stylesheet" href="src/styles/header.css">
   <link rel="stylesheet" href="src/styles/footer.css">
+  <link rel="stylesheet" href="src/styles/style.css">
 
   <!-- Script -->
   <script defer src="src/script/script.js"></script>
-  <script defer src="src/script/header.js"></script>
 
   <!-- Fonte + Favicon -->
   <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
@@ -36,6 +36,14 @@
         <div class="particle"></div>
         <div class="particle"></div>
         <div class="particle"></div>
+    </div>
+
+    <!-- alteração tema escuro/claro -->
+    <div class="theme-toggle-wrapper">
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Alternar tema">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <div class="theme-toggle-tooltip" id="themeTooltip">Tema Escuro</div>
     </div>
 
     <!-- HERO SECTION -->
@@ -169,5 +177,8 @@
         includeHTML("header", "header.html");
         includeHTML("footer", "footer.html"); 
     </script>
+    <script src="php/theme-toggle.html"></script>
+    <script defer src="src/script/theme-toggle.js"></script>
 </body>
+
 </html>

@@ -1,8 +1,7 @@
 <?php
-
     // DADOS DE CONEXÃO
     $usuario = "root";
-    $senha = "root";
+    $senha = "";
     $database = "movenergy"; 
     $host = "localhost";
     $port = 3306; // <--- PORTA PADRÃO DO MYSQL NO XAMPP
@@ -20,5 +19,4 @@
     // Configura o charset
     $mysqli->set_charset("utf8mb4");
     $conn = $mysqli; 
-
 ?>

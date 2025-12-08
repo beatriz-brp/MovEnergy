@@ -1,5 +1,3 @@
-
-
 <?php
 // PROTEÇÃO GERAL - Use no topo de QUALQUER página protegida
 if (!isset($_SESSION)) {

@@ -5,17 +5,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MovEnergy - Transformando Movimento em Energia</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- CSS - ORDEM CORRETA -->
     <link rel="stylesheet" href="src/styles/style.css">
-    <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
     <link rel="stylesheet" href="src/styles/header.css">
     <link rel="stylesheet" href="src/styles/footer.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles/cursor.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
 </head>
 
 <body>
+    <!-- Cursor customizado -->
     <div id="cursor" aria-hidden="true"></div>
-    <link rel="stylesheet" href="src/styles/cursor.css">
     <script src="src/script/cursor.js"></script>
     
     <!-- Header -->
@@ -31,6 +38,14 @@
         <div class="particle"></div>
         <div class="particle"></div>
         <div class="particle"></div>
+    </div>
+
+    <!-- Alteração tema escuro/claro -->
+    <div class="theme-toggle-wrapper">
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Alternar tema">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <div class="theme-toggle-tooltip" id="themeTooltip">Tema Escuro</div>
     </div>
 
     <main id="content">
@@ -200,9 +215,13 @@
     <!-- Footer -->
     <div id="footer"></div>
 
+    <!-- Scripts - ORDEM SIMPLES -->
     <script defer src="src/script/header.js"></script>
     <script defer src="src/script/footer.js"></script>
     <script defer src="src/script/landing-sections.js"></script>
+    <script defer src="src/script/theme-toggle.js"></script>
+    
+    <!-- Script de inclusão HTML -->
     <script>
         async function includeHTML(id, file) {
             const el = document.getElementById(id);
@@ -214,6 +233,7 @@
         includeHTML("header", "header.html");
         includeHTML("footer", "footer.html"); 
     </script>
+
 </body>
 
 </html>

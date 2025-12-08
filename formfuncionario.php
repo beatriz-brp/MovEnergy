@@ -153,6 +153,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="src/styles/footer.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="src/styles/style.css">
+    <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
 </head>
 <body>
     <div id="header"></div>
@@ -263,5 +265,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
             input.value = valor;
         }
     </script>
+    <?php include 'theme-toggle.html'; ?>
+    <script defer src="src/script/theme-toggle.js"></script>
 </body>
 </html>

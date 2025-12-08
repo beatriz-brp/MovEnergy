@@ -35,13 +35,10 @@ $stmt->close();
     <title>Gerenciamento de Clientes - MovEnergy</title>
     <link rel="stylesheet" href="src/styles/header.css">
     <link rel="stylesheet" href="src/styles/footer.css">
-
     <link rel="stylesheet" href="src/styles/clientes-list.css">
-
     <link rel="shortcut icon" type="imagex/png" href="src/img/logo_energy.png">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    
+    <link rel="stylesheet" href="src/styles/style.css"> 
 </head>
 <body>
     <div id="header"></div>
@@ -136,5 +133,7 @@ $stmt->close();
     includeHTML("header", "headerAdmin.html");
     includeHTML("footer", "footer.html");
     </script>
+    <?php include 'theme-toggle.html'; ?>
+    <script defer src="src/script/theme-toggle.js"></script>
 </body>
 </html>

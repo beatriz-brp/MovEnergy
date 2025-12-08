@@ -173,7 +173,9 @@ $stmt->close();
     <link rel="stylesheet" href="src/styles/header.css">
     <link rel="stylesheet" href="src/styles/footer.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="src/styles/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
     <title>Timer MovEnergy</title>
 </head>
 <body>
@@ -316,8 +318,9 @@ $stmt->close();
         }
 
         includeHTML("header", "headerUsuario.html");
-        includeHTML("footer", "footer.html"); 
-    </script>
+
+
+</script>
     <!-- SCRIPTS -->
     <script src="src/script/timer.js"></script>
     <script>
@@ -347,5 +350,22 @@ $stmt->close();
             });
         });
     </script>
+    <?php include 'theme-toggle.html'; ?>
+    <script defer src="src/script/theme-toggle.js"></script>
+
+        <!-- FOOTER -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">
+          <i class="fa-regular fa-copyright"></i> 2025 MovEnergy. Todos os direitos reservados.
+        </p>
+        <div class="footer-bottom-links">
+          <a href="">Privacidade</a>
+          <span class="separator">•</span>
+          <a href="">Termos de Uso</a>
+        </div>
+      </div>
+    </div>
+    
 </body>
 </html>

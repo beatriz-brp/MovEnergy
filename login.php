@@ -20,7 +20,6 @@ if (isset($_GET['error'])) {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -32,6 +31,7 @@ if (isset($_GET['error'])) {
     <link rel="stylesheet" href="src/styles/header.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="..." crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
+    <link rel="stylesheet" href="src/styles/style.css">
 </head>
 
 <body> 
@@ -40,8 +40,6 @@ if (isset($_GET['error'])) {
     <script src="src/script/cursor.js"></script>
     <script defer src="src/script/header.js"></script>
     <div id="header"></div>
-    
-    
     
     <div class="particles">
         <div class="particle"></div>
@@ -126,7 +124,8 @@ if (isset($_GET['error'])) {
                         <span class="btn-text">Entrar</span>
                     </button>
                 </form>
-
+                
+                <!-- Ideia para implementaçôes futuras -->
                 <!-- <div class="divider">
                     <span class="divider-text">ou</span>
                 </div>
@@ -140,8 +139,7 @@ if (isset($_GET['error'])) {
                 <!-- </div> -->
             </div>
 
-            <div class="form-container hidden" id="signupForm">
-                </div>
+            <div class="form-container hidden" id="signupForm"></div>
         </div>
     </div>
 
@@ -157,6 +155,8 @@ if (isset($_GET['error'])) {
         includeHTML("header", "header.html");
     </script>
     <script src="src/scripts/login.js"></script>
+    <?php include 'theme-toggle.html'; ?>
+    <script defer src="src/script/theme-toggle.js"></script>
     </body>
 
 </html>

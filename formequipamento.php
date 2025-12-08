@@ -83,6 +83,8 @@ $marcas = $mysqli->query("SELECT * FROM marca ORDER BY ds_marca ASC");
     <link rel="stylesheet" href="src/styles/header.css">
     <link rel="stylesheet" href="src/styles/footer.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles/style.css">
+    <link rel="icon" href="src/img/logo_energy.png" type="image/x-icon">
 </head>
 <body>
     <div id="header"></div>
@@ -165,15 +167,23 @@ $marcas = $mysqli->query("SELECT * FROM marca ORDER BY ds_marca ASC");
     </main>
 
     <div id="footer"></div>
+    
     <script defer src="src/script/header.js"></script>
     <script>
         async function includeHTML(id, file) {
             const el = document.getElementById(id);
             const response = await fetch(file);
             el.innerHTML = await response.text();
+
+            if (id === "header") {
+                document.dispatchEvent(new Event("headerLoaded"));
+            }
         }
+        
         includeHTML("header", "headerAdmin.html");
         includeHTML("footer", "footer.html");
     </script>
+    <?php include 'theme-toggle.html'; ?>
+    <script defer src="src/script/theme-toggle.js"></script>
 </body>
 </html>
