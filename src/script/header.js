@@ -1,6 +1,7 @@
 // ========================================
 // HEADER.JS - NAVEGAÇÃO MOVENERGY
-// Versão adaptada para headerAdmin.html
+// Versão completa com MutationObserver
+// Suporta header incluído via HTML e inline
 // ========================================
 
 class MovEnergyNav {
@@ -26,6 +27,7 @@ class MovEnergyNav {
     this.handleScroll();
     this.setupDropdowns();
     this.setupUserMenu();
+    this.setupLogoNavigation();
     console.log('✅ MovEnergy Navigation initialized');
   }
 
@@ -43,7 +45,7 @@ class MovEnergyNav {
     }
 
     // Close mobile menu when clicking on links
-    const navLinks = document.querySelectorAll('.nav-links a, .dropdown-menu a');
+    const navLinks = document.querySelectorAll('.nav-links a, .dropdown-menu a, .nav-link');
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
         if (this.isMenuOpen) {
@@ -53,9 +55,15 @@ class MovEnergyNav {
     });
 
     // Handle scroll effects
+    let scrollTimeout;
     window.addEventListener('scroll', () => {
-      this.handleScroll();
-    });
+      if (scrollTimeout) {
+        window.cancelAnimationFrame(scrollTimeout);
+      }
+      scrollTimeout = window.requestAnimationFrame(() => {
+        this.handleScroll();
+      });
+    }, { passive: true });
 
     // Handle resize events
     window.addEventListener('resize', () => {
@@ -72,6 +80,16 @@ class MovEnergyNav {
           this.closeMobileMenu();
         }
         this.closeAllDropdowns();
+      }
+    });
+
+    // Fechar menu ao clicar fora
+    document.addEventListener('click', (e) => {
+      const isClickInsideNav = this.nav?.contains(e.target);
+      const isClickOnHamburger = this.hamburger?.contains(e.target);
+      
+      if (!isClickInsideNav && !isClickOnHamburger && this.isMenuOpen) {
+        this.closeMobileMenu();
       }
     });
 
@@ -151,7 +169,7 @@ class MovEnergyNav {
 
     // Fechar dropdowns ao clicar fora
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.dropdown')) {
+      if (!e.target.closest('.dropdown') && !e.target.closest('.user-dropdown')) {
         this.closeAllDropdowns();
       }
     });
@@ -195,6 +213,33 @@ class MovEnergyNav {
   }
 
   // ========================================
+  // LOGO NAVIGATION
+  // ========================================
+  setupLogoNavigation() {
+    const logo = document.querySelector('.logoMov');
+    if (logo) {
+      // Navegação por teclado
+      logo.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          
+          // Verificar se tem onclick
+          const onclickAttr = logo.getAttribute('onclick');
+          if (onclickAttr) {
+            const match = onclickAttr.match(/location\.href='([^']+)'/);
+            if (match) {
+              location.href = match[1];
+            }
+          } else {
+            // Fallback para index.html
+            location.href = 'index.html';
+          }
+        }
+      });
+    }
+  }
+
+  // ========================================
   // SCROLL EFFECT
   // ========================================
   handleScroll() {
@@ -220,8 +265,10 @@ class MovEnergyNav {
 
       const linkPath = link.getAttribute('href');
       if (linkPath === currentPage ||
+          linkPath === currentPath ||
           (currentPage === '' && linkPath === 'index.html') ||
-          (currentPage === 'dashboard_admin.php' && linkPath === 'dashboard_admin.php')) {
+          (currentPage === 'dashboard_admin.php' && linkPath === 'dashboard_admin.php') ||
+          (currentPage === 'dashboardadmin.php' && linkPath === 'dashboardadmin.php')) {
         link.classList.add('active');
       }
     });
@@ -234,7 +281,7 @@ class MovEnergyNav {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const href = this.getAttribute('href');
-        if (href === '#') return;
+        if (href === '#' || href === '#!') return;
         
         e.preventDefault();
         const target = document.querySelector(href);
@@ -298,31 +345,86 @@ class MovEnergyNav {
 }
 
 // ========================================
+// INICIALIZAÇÃO COM MUTATION OBSERVER
+// ========================================
+function initHeaderWhenReady() {
+  // Verificar se o header já existe
+  if (document.querySelector('header')) {
+    console.log('🎯 Header encontrado! Inicializando...');
+    window.movEnergyNav = new MovEnergyNav();
+    return true;
+  }
+  return false;
+}
+
+function waitForHeader() {
+  // Tentar inicializar imediatamente
+  if (initHeaderWhenReady()) {
+    return;
+  }
+
+  console.log('⏳ Aguardando header ser carregado...');
+
+  // Usar MutationObserver para detectar quando o header for adicionado
+  const observer = new MutationObserver((mutations, obs) => {
+    if (document.querySelector('header')) {
+      console.log('✨ Header detectado pelo Observer!');
+      if (initHeaderWhenReady()) {
+        obs.disconnect();
+      }
+    }
+  });
+
+  // Observar mudanças no body
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  // Timeout de segurança (10 segundos)
+  setTimeout(() => {
+    observer.disconnect();
+    if (!window.movEnergyNav) {
+      console.error('❌ Timeout: Header não foi carregado em 10 segundos');
+    }
+  }, 10000);
+}
+
+// ========================================
 // INICIALIZAÇÃO GLOBAL
 // ========================================
 window.__initHeader = function() {
-  window.movEnergyNav = new MovEnergyNav();
+  if (!window.movEnergyNav) {
+    window.movEnergyNav = new MovEnergyNav();
+  }
+  return window.movEnergyNav;
 };
 
-// Auto-init se o header já estiver no DOM
+// Auto-init baseado no estado do DOM
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', function() {
-    if (document.querySelector('header')) {
-      window.__initHeader();
-    }
-  });
+  // DOM ainda não está pronto
+  document.addEventListener('DOMContentLoaded', waitForHeader);
 } else {
-  if (document.querySelector('header')) {
-    window.__initHeader();
-  }
+  // DOM já está pronto
+  waitForHeader();
 }
 
 // ========================================
 // COMPATIBILIDADE COM CÓDIGO LEGADO
 // ========================================
+// Garantir compatibilidade com código que chama __initHeader diretamente
 document.addEventListener('DOMContentLoaded', () => {
-  // Garante que a instância existe
+  // Se ainda não foi inicializado e o header existe, inicializar
   if (!window.movEnergyNav && document.querySelector('header')) {
-    window.__initHeader();
+    setTimeout(() => {
+      if (!window.movEnergyNav) {
+        window.__initHeader();
+      }
+    }, 100);
   }
 });
+
+// Exportar para uso em módulos (opcional)
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = MovEnergyNav;
+}

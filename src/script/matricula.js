@@ -1,4 +1,3 @@
-// matricula.js
 // Variáveis globais
 let matriculas = [];
 let planos = [];
