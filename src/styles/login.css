@@ -19,6 +19,7 @@
     --bg-dark: #0F0622;
     --bg-black: #000000;
     --bg-card: rgba(20, 10, 40, 0.4);
+    --testepg:  rgba(228, 207, 72, 0.4);
 
     --text-white: #FFFFFF;
     --text-gray: rgba(255, 255, 255, 0.7);
@@ -41,6 +42,32 @@
 
     --transition: 0.3s ease;
     --transition-slow: 0.5s ease;
+}
+
+[data-theme="light"] .main-conteiner {
+    background: linear-gradient(135deg, #F3F0FF 0%, #E9E3FF 100%);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    box-shadow: 0 4px 6px rgba(139, 92, 246, 0.08);
+}
+
+[data-theme="light"] .login-container,
+[data-theme="light"] .main-card,
+[data-theme="light"] .auth-card {
+    background: linear-gradient(135deg, #F3F0FF 0%, #E9E3FF 100%);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    box-shadow: 0 4px 6px rgba(139, 92, 246, 0.08);
+}
+
+[data-theme="light"] .form-input {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(139, 92, 246, 0.2);
+    color: #1F2937;
+}
+
+[data-theme="light"] .form-input:focus {
+    background: #FFFFFF;
+    border-color: #8B5CF6;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
 }
 
 body {
@@ -136,7 +163,7 @@ body {
     left: -50%;
     width: 200%;
     height: 200%;
-    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    background: linear-gradient(45deg, transparent, rgba(134, 49, 49, 0.1), transparent);
     transform: rotate(45deg);
     animation: shine 4s infinite;
 }
@@ -231,12 +258,12 @@ body {
     background: rgba(15,6,34,0.8);
     border: 2px solid rgba(139,92,246,0.2);
     border-radius: var(--radius-md);
-    color: var(--text-white);
+    color: var(--text-muted);
     font-size: .9rem;
     transition: var(--transition);
 }
 
-.form-input::placeholder { color: var(--text-muted); }
+.form-input::placeholder { color: var(--text-mted); }
 
 .form-input:focus {
     border-color: var(--purple-primary);
@@ -337,7 +364,7 @@ body {
 .google-btn {
     width: 100%;
     background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(117, 56, 56, 0.1);
     padding: .875rem var(--space-md);
     border-radius: var(--radius-md);
     color: var(--text-white);

@@ -23,6 +23,10 @@
   --space-2xl: 3rem;
 }
 
+:root[data-theme="light"] {
+--bg-header: rgba(255, 255, 255, 0.95);
+}
+
 /* ================================
    RESET
    ================================ */
@@ -88,7 +92,6 @@ header::after {
 /* Header reduzido ao rolar */
 header.scrolled {
   padding: 0.5rem 0;
-  background: rgba(5, 5, 5, 0.99);
   box-shadow: 0 10px 40px rgba(139, 92, 246, 0.3);
 }
 
@@ -274,7 +277,7 @@ header.scrolled {
   position: absolute;
   top: calc(100% + 0.5rem);
   left: 0;
-  background: rgba(15, 6, 34, 0.98);
+  background: rgba(6, 34, 7, 0.98);
   backdrop-filter: blur(20px);
   border: 2px solid rgba(139, 92, 246, 0.3);
   border-radius: 12px;
@@ -498,14 +501,282 @@ body.menu-open {
    RESPONSIVE TABLET
    ================================ */
 @media (max-width: 1024px) {
+/* ================================
+   CORREÇÕES PARA O MENU MOBILE
+   Adicione estas regras ao seu header.css
+   ou substitua a seção @media (max-width: 768px)
+   ================================ */
+
+/* ================================
+   RESPONSIVE MOBILE - CORRIGIDO
+   ================================ */
+@media (max-width: 768px) {
   .header-container {
-    padding: 0 var(--space-lg);
+    padding: 0 var(--space-md);
   }
 
-  .nav-link, .dropdown-toggle {
-    padding: 0.65rem var(--space-sm);
-    font-size: 0.85rem;
+  /* Mostrar hamburger */
+  .hamburger {
+    display: flex;
   }
+
+  /* Menu Mobile */
+  .nav {
+    position: fixed;
+    right: -100%;
+    top: 0;
+    height: 100vh;
+    width: 320px;
+    max-width: 85vw;
+    background: var(--bg-header);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6rem 1.5rem 2rem;
+    gap: 1rem;
+    transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+    border-left: 2px solid rgba(139, 92, 246, 0.3);
+    z-index: 1001;
+    overflow-y: auto;
+  }
+
+  /* Menu ativo */
+  .nav.active {
+    right: 0 !important;
+  }
+
+  /* Lista de navegação */
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  /* Links de navegação */
+  .nav-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    border-radius: 12px;
+  }
+
+  .nav-link:hover {
+    transform: translateX(5px);
+    background: rgba(139, 92, 246, 0.15);
+  }
+
+  /* Ícones dos links */
+  .nav-icon {
+    font-size: 1.1rem;
+    min-width: 20px;
+  }
+
+  /* Dropdown toggle */
+  .dropdown-toggle {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  /* Dropdown menu mobile */
+  .dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    display: none !important;
+    margin-left: 1rem;
+    margin-top: 0.5rem;
+    background: rgba(139, 92, 246, 0.05);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    box-shadow: none;
+  }
+
+  .dropdown.active .dropdown-menu {
+    display: block !important;
+  }
+
+  /* User dropdown mobile */
+  .user-dropdown {
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .user-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+  }
+
+  .user-dropdown .dropdown-menu {
+    position: static;
+    right: auto;
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+
+  /* Botão login mobile */
+  .btn-login {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* Separador visual antes do login */
+  .btn-login::before {
+    display: none;
+  }
+
+  .nav .btn-login {
+    border-top: 1px solid rgba(139, 92, 246, 0.2);
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+  }
+}
+
+/* ================================
+   MOBILE MUITO PEQUENO
+   ================================ */
+@media (max-width: 480px) {
+  .nav {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo-icon {
+    font-size: 1.2rem;
+  }
+
+  .logo-text {
+    font-size: 1.5rem;
+  }
+}
+
+/* ================================
+   TEMA CLARO - AJUSTES MOBILE
+   ================================ */
+:root[data-theme="light"] {
+  --bg-header: rgba(255, 255, 255, 0.95);
+}
+
+@media (max-width: 768px) {
+  :root[data-theme="light"] .nav {
+    background: rgba(255, 255, 255, 0.98);
+    border-left: 2px solid rgba(139, 92, 246, 0.3);
+  }
+
+  :root[data-theme="light"] .nav-link:hover {
+    background: rgba(139, 92, 246, 0.1);
+  }
+
+  :root[data-theme="light"] .dropdown-menu {
+    background: rgba(139, 92, 246, 0.05);
+  }
+}
+
+/* ================================
+   MELHORIAS DE PERFORMANCE
+   ================================ */
+.nav {
+  will-change: right;
+}
+
+.hamburger span {
+  will-change: transform, opacity;
+}
+
+/* ================================
+   FIX PARA SCROLL NO MOBILE
+   ================================ */
+@media (max-width: 768px) {
+  .nav::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .nav::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .nav::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.3);
+    border-radius: 10px;
+  }
+
+  .nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.5);
+  }
+}
+
+/* ================================
+   ANIMAÇÃO SUAVE DOS ITENS
+   ================================ */
+@media (max-width: 768px) {
+  .nav.active .nav-links li {
+    animation: slideInFromRight 0.4s ease forwards;
+  }
+
+  .nav.active .nav-links li:nth-child(1) { animation-delay: 0.1s; }
+  .nav.active .nav-links li:nth-child(2) { animation-delay: 0.15s; }
+  .nav.active .nav-links li:nth-child(3) { animation-delay: 0.2s; }
+  .nav.active .nav-links li:nth-child(4) { animation-delay: 0.25s; }
+  .nav.active .nav-links li:nth-child(5) { animation-delay: 0.3s; }
+  .nav.active .nav-links li:nth-child(6) { animation-delay: 0.35s; }
+
+  @keyframes slideInFromRight {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .nav.active .btn-login {
+    animation: fadeInUp 0.4s ease 0.4s forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ================================
+   FIX PARA FOCUS VISIBLE
+   ================================ */
+@media (max-width: 768px) {
+  .nav-link:focus-visible,
+  .dropdown-toggle:focus-visible {
+    outline: 2px solid var(--purple-primary);
+    outline-offset: 2px;
+  }
+}
 }
 
 /* ================================
@@ -562,7 +833,7 @@ body.menu-open {
     display: none;
     margin-left: 1rem;
     margin-top: 0.5rem;
-    background: rgba(139, 92, 246, 0.05);
+    background: rgba(153, 231, 90, 0.05);
   }
 
   .dropdown.active .dropdown-menu {

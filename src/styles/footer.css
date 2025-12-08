@@ -18,6 +18,17 @@
   --space-2xl: 3rem;
 }
 
+[data-theme="light"] .newsletter-form {
+  display: flex;
+  gap: var(--space-sm);
+  background: rgba(230, 225, 245, 1);
+  padding: 0.375rem;
+  border-radius: 50px;
+  border: 2px solid rgba(139, 92, 246, 0.3);
+  transition: all 0.3s ease;
+}
+
+
 /* ================================
    FOOTER PRINCIPAL
    ================================ */
@@ -28,6 +39,7 @@ footer {
   position: relative;
   overflow: hidden;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
 }
 
 footer::before {
